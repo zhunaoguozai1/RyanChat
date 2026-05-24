@@ -13,7 +13,7 @@ void HttpMgr::PostHttpReq(QUrl url, QJsonObject json, ReqId req_id, Modules mod)
     QNetworkRequest request(url);
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     request.setHeader(QNetworkRequest::ContentLengthHeader, QByteArray::number(data.length()));
-    //发送请求，并处理响应, 获取自己的智能指针，构造伪闭包并增加智能指针引用计数
+    //发送请求，并处理响应, 获取自己的 智能指针，构造伪闭包并增加智能指针引用计数
     auto self = shared_from_this();
     QNetworkReply * reply = _manager.post(request, data);
     //设置信号和槽等待发送完成

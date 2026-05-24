@@ -72,7 +72,7 @@ OBJECTS       = release/global.o \
 		release/moc_mainwindow.o \
 		release/moc_registerdialog.o
 
-DIST          =  ..\..\global.h \
+DIST          = config.ini ..\..\global.h \
 		..\..\httpmgr.h \
 		..\..\logindialog.h \
 		..\..\mainwindow.h \
@@ -95,6 +95,7 @@ all: Makefile.Release  bin/RyanChat.exe
 
 bin/RyanChat.exe: E:/QT/Qt/6.11.0/mingw_64/lib/libQt6Widgets.a E:/QT/Qt/6.11.0/mingw_64/lib/libQt6Gui.a E:/QT/Qt/6.11.0/mingw_64/lib/libQt6Network.a E:/QT/Qt/6.11.0/mingw_64/lib/libQt6Core.a E:/QT/Qt/6.11.0/mingw_64/lib/libQt6EntryPoint.a ui_logindialog.h ui_mainwindow.h ui_registerdialog.h $(OBJECTS) release/RyanChat_resource_res.o
 	$(LINKER) $(LFLAGS) -o $(DESTDIR_TARGET) @release\object_script.RyanChat.Release $(LIBS)
+	copy /Y "E:\MyCode\RyanChat\RyanChat\config.ini" "E:\MyCode\RyanChat\RyanChat\build\Desktop_Qt_6_11_0_MinGW_64_bit-Debug\.\bin"
 
 release/RyanChat_resource_res.o: RyanChat_resource.rc
 	windres -i RyanChat_resource.rc -o release\RyanChat_resource_res.o --include-dir=. $(DEFINES)
@@ -145,11 +146,10 @@ compiler_moc_header_make_all: release/moc_httpmgr.cpp release/moc_logindialog.cp
 compiler_moc_header_clean:
 	-$(DEL_FILE) release\moc_httpmgr.cpp release\moc_logindialog.cpp release\moc_mainwindow.cpp release\moc_registerdialog.cpp
 release/moc_httpmgr.cpp: ../../httpmgr.h \
-		../../global.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qwidget.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiglobal.h \
+		../../singleton.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QString \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstring.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qchar.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qglobal.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtcoreglobal.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtversionchecks.h \
@@ -197,26 +197,14 @@ release/moc_httpmgr.cpp: ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtresource.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qttranslation.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qversiontagging.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtgui-config.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiexports.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgets-config.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsexports.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qnamespace.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcompare.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstdlibdetection.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcomparehelpers.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtmetamacros.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs_impl.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qfunctionaltools_impl.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs_win.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobject.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstring.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qchar.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringview.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qbytearray.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qrefcount.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qnamespace.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtmetamacros.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qarraydata.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qpair.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qarraydatapointer.h \
@@ -238,6 +226,11 @@ release/moc_httpmgr.cpp: ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringbuilder.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringconverter.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringconverter_base.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QUrl \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qurl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs_impl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qfunctionaltools_impl.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qlist.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qhashfunctions.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qiterator.h \
@@ -247,6 +240,8 @@ release/moc_httpmgr.cpp: ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q20bit.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsimd.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringmatcher.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobject.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcoreevent.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qbasictimer.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qabstracteventdispatcher.h \
@@ -266,10 +261,66 @@ release/moc_httpmgr.cpp: ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qscopeguard.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobject_impl.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qbindingstorage.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmargins.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcheckedint_impl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QNetworkAccessManager \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtnetworkglobal.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtnetwork-config.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtnetworkexports.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qnetworkrequest.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qhttpheaders.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdatetime.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcalendar.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qlocale.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qvariant.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdebug.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtextstream.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcontiguouscache.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsharedpointer.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qshareddata.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsharedpointer_impl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmap.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qshareddata_impl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qset.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qhash.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qvarlengtharray.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qalloc.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q23utility.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q20utility.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmetaobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QSharedDataPointer \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QVariant \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q26numeric.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QList \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QSslConfiguration \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslconfiguration.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslsocket.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtcpsocket.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qabstractsocket.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qhostaddress.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qiodevice.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qspan.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q20iterator.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslcertificate.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcryptographichash.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qssl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QFlags \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QMetaType \
+		../../global.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qwidget.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiglobal.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtgui-config.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiexports.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgets-config.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsexports.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs_win.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmargins.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcheckedint_impl.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qaction.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qkeysequence.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qicon.h \
@@ -281,27 +332,12 @@ release/moc_httpmgr.cpp: ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qcolor.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qrgb.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qrgba64.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qshareddata.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qimage.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qpixelformat.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtransform.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qpolygon.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qregion.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qspan.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q20iterator.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qline.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qvariant.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdebug.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtextstream.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcontiguouscache.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsharedpointer.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsharedpointer_impl.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmap.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qshareddata_impl.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qset.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qhash.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qvarlengtharray.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qalloc.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qpalette.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qbrush.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qfont.h \
@@ -313,16 +349,12 @@ release/moc_httpmgr.cpp: ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qcursor.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qbitmap.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qevent.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qiodevice.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qurl.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qeventpoint.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qvector2d.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qvectornd.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qpointingdevice.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qinputdevice.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qscreen.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QList \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QObject \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRect \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QSize \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QSizeF \
@@ -344,12 +376,23 @@ release/moc_httpmgr.cpp: ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qexception.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qpromise.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qinputmethod.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qlocale.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qguiapplication_platform.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QStyle \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qstyle.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRegularExpression \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborcommon.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/quuid.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsondocument.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonparseerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonDocument \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QNetworkReply \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qnetworkreply.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QIODevice \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QNetworkRequest \
 		release/moc_predefs.h \
 		E:/QT/Qt/6.11.0/mingw_64/bin/moc.exe
 	E:\QT\Qt\6.11.0\mingw_64\bin\moc.exe $(DEFINES) --include E:/MyCode/RyanChat/RyanChat/build/Desktop_Qt_6_11_0_MinGW_64_bit-Debug/release/moc_predefs.h -IE:/QT/Qt/6.11.0/mingw_64/mkspecs/win32-g++ -IE:/MyCode/RyanChat/RyanChat -IE:/QT/Qt/6.11.0/mingw_64/include -IE:/QT/Qt/6.11.0/mingw_64/include/QtWidgets -IE:/QT/Qt/6.11.0/mingw_64/include/QtGui -IE:/QT/Qt/6.11.0/mingw_64/include/QtNetwork -IE:/QT/Qt/6.11.0/mingw_64/include/QtCore -I. -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IE:/QT/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\httpmgr.h -o release\moc_httpmgr.cpp
@@ -771,16 +814,25 @@ release/moc_mainwindow.cpp: ../../mainwindow.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QStyle \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qstyle.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRegularExpression \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborcommon.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdatetime.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcalendar.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/quuid.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsondocument.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonparseerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QMap \
 		release/moc_predefs.h \
 		E:/QT/Qt/6.11.0/mingw_64/bin/moc.exe
 	E:\QT\Qt\6.11.0\mingw_64\bin\moc.exe $(DEFINES) --include E:/MyCode/RyanChat/RyanChat/build/Desktop_Qt_6_11_0_MinGW_64_bit-Debug/release/moc_predefs.h -IE:/QT/Qt/6.11.0/mingw_64/mkspecs/win32-g++ -IE:/MyCode/RyanChat/RyanChat -IE:/QT/Qt/6.11.0/mingw_64/include -IE:/QT/Qt/6.11.0/mingw_64/include/QtWidgets -IE:/QT/Qt/6.11.0/mingw_64/include/QtGui -IE:/QT/Qt/6.11.0/mingw_64/include/QtNetwork -IE:/QT/Qt/6.11.0/mingw_64/include/QtCore -I. -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IE:/QT/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\mainwindow.h -o release\moc_mainwindow.cpp
 
 release/moc_registerdialog.cpp: ../../registerdialog.h \
-		../../global.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qwidget.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QDialog \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qdialog.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiglobal.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qglobal.h \
@@ -834,6 +886,7 @@ release/moc_registerdialog.cpp: ../../registerdialog.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiexports.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgets-config.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsexports.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qwidget.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qnamespace.h \
@@ -979,12 +1032,22 @@ release/moc_registerdialog.cpp: ../../registerdialog.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qinputmethod.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qlocale.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qguiapplication_platform.h \
+		../../global.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QStyle \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qstyle.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRegularExpression \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborcommon.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdatetime.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcalendar.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QDialog \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qdialog.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/quuid.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsondocument.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonparseerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QMap \
 		release/moc_predefs.h \
 		E:/QT/Qt/6.11.0/mingw_64/bin/moc.exe
 	E:\QT\Qt\6.11.0\mingw_64\bin\moc.exe $(DEFINES) --include E:/MyCode/RyanChat/RyanChat/build/Desktop_Qt_6_11_0_MinGW_64_bit-Debug/release/moc_predefs.h -IE:/QT/Qt/6.11.0/mingw_64/mkspecs/win32-g++ -IE:/MyCode/RyanChat/RyanChat -IE:/QT/Qt/6.11.0/mingw_64/include -IE:/QT/Qt/6.11.0/mingw_64/include/QtWidgets -IE:/QT/Qt/6.11.0/mingw_64/include/QtGui -IE:/QT/Qt/6.11.0/mingw_64/include/QtNetwork -IE:/QT/Qt/6.11.0/mingw_64/include/QtCore -I. -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IE:/QT/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IE:/QT/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\registerdialog.h -o release\moc_registerdialog.cpp
@@ -1223,16 +1286,24 @@ release/global.o: ../../global.cpp ../../global.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qguiapplication_platform.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QStyle \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qstyle.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRegularExpression \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborcommon.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdatetime.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcalendar.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/quuid.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsondocument.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonparseerror.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\global.o ..\..\global.cpp
 
 release/httpmgr.o: ../../httpmgr.cpp ../../httpmgr.h \
-		../../global.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qwidget.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiglobal.h \
+		../../singleton.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QString \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstring.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qchar.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qglobal.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtcoreglobal.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtversionchecks.h \
@@ -1280,26 +1351,14 @@ release/httpmgr.o: ../../httpmgr.cpp ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtresource.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qttranslation.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qversiontagging.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtgui-config.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiexports.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgets-config.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsexports.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qnamespace.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcompare.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstdlibdetection.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcomparehelpers.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtmetamacros.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs_impl.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qfunctionaltools_impl.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs_win.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobject.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstring.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qchar.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringview.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qbytearray.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qrefcount.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qnamespace.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtmetamacros.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qarraydata.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qpair.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qarraydatapointer.h \
@@ -1321,6 +1380,11 @@ release/httpmgr.o: ../../httpmgr.cpp ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringbuilder.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringconverter.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringconverter_base.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QUrl \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qurl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs_impl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qfunctionaltools_impl.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qlist.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qhashfunctions.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qiterator.h \
@@ -1330,6 +1394,8 @@ release/httpmgr.o: ../../httpmgr.cpp ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q20bit.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsimd.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qstringmatcher.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobject.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcoreevent.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qbasictimer.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qabstracteventdispatcher.h \
@@ -1349,10 +1415,66 @@ release/httpmgr.o: ../../httpmgr.cpp ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qscopeguard.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobject_impl.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qbindingstorage.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmargins.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcheckedint_impl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QNetworkAccessManager \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtnetworkglobal.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtnetwork-config.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtnetworkexports.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qnetworkrequest.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qhttpheaders.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdatetime.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcalendar.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qlocale.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qvariant.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdebug.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtextstream.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcontiguouscache.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsharedpointer.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qshareddata.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsharedpointer_impl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmap.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qshareddata_impl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qset.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qhash.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qvarlengtharray.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qalloc.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q23utility.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q20utility.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmetaobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QSharedDataPointer \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QVariant \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q26numeric.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QList \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QSslConfiguration \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslconfiguration.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslsocket.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtcpsocket.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qabstractsocket.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qhostaddress.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qiodevice.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qspan.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q20iterator.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslcertificate.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcryptographichash.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qssl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QFlags \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QMetaType \
+		../../global.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qwidget.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiglobal.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtgui-config.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiexports.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgets-config.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsexports.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs_win.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmargins.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcheckedint_impl.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qaction.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qkeysequence.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qicon.h \
@@ -1364,27 +1486,12 @@ release/httpmgr.o: ../../httpmgr.cpp ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qcolor.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qrgb.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qrgba64.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qshareddata.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qimage.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qpixelformat.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtransform.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qpolygon.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qregion.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qspan.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q20iterator.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qline.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qvariant.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdebug.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qtextstream.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcontiguouscache.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsharedpointer.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qsharedpointer_impl.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmap.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qshareddata_impl.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qset.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qhash.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qvarlengtharray.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qalloc.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qpalette.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qbrush.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qfont.h \
@@ -1396,16 +1503,12 @@ release/httpmgr.o: ../../httpmgr.cpp ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qcursor.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qbitmap.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qevent.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qiodevice.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qurl.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qeventpoint.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qvector2d.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qvectornd.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qpointingdevice.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qinputdevice.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qscreen.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QList \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QObject \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRect \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QSize \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QSizeF \
@@ -1427,12 +1530,23 @@ release/httpmgr.o: ../../httpmgr.cpp ../../httpmgr.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qexception.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qpromise.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qinputmethod.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qlocale.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qguiapplication_platform.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QStyle \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qstyle.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRegularExpression \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborcommon.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/quuid.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsondocument.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonparseerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonDocument \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QNetworkReply \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qnetworkreply.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QIODevice \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QNetworkRequest
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\httpmgr.o ..\..\httpmgr.cpp
 
 release/logindialog.o: ../../logindialog.cpp ../../logindialog.h \
@@ -1877,11 +1991,20 @@ release/main.o: ../../main.cpp ../../mainwindow.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QStyle \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qstyle.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRegularExpression \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborcommon.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdatetime.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcalendar.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/quuid.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsondocument.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonparseerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QMap \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QApplication \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qapplication.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QDebug \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QFile \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qfile.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qfiledevice.h
@@ -2098,8 +2221,18 @@ release/mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QStyle \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qstyle.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRegularExpression \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborcommon.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdatetime.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcalendar.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/quuid.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsondocument.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonparseerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QMap \
 		ui_mainwindow.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QVariant \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QApplication \
@@ -2109,9 +2242,8 @@ release/mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\mainwindow.o ..\..\mainwindow.cpp
 
 release/registerdialog.o: ../../registerdialog.cpp ../../registerdialog.h \
-		../../global.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qwidget.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QDialog \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qdialog.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiglobal.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qglobal.h \
@@ -2165,6 +2297,7 @@ release/registerdialog.o: ../../registerdialog.cpp ../../registerdialog.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qtguiexports.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgets-config.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qtwidgetsexports.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qwidget.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qwindowdefs.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qobjectdefs.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qnamespace.h \
@@ -2310,12 +2443,22 @@ release/registerdialog.o: ../../registerdialog.cpp ../../registerdialog.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qinputmethod.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qlocale.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtGui/qguiapplication_platform.h \
+		../../global.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QWidget \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QStyle \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qstyle.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRegularExpression \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonObject \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborvalue.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcborcommon.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qdatetime.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcalendar.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qregularexpression.h \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QDialog \
-		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qdialog.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/quuid.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsondocument.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qjsonparseerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QMap \
 		ui_registerdialog.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QVariant \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QApplication \
@@ -2343,7 +2486,40 @@ release/registerdialog.o: ../../registerdialog.cpp ../../registerdialog.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QStackedWidget \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/qstackedwidget.h \
 		E:/QT/Qt/6.11.0/mingw_64/include/QtWidgets/QVBoxLayout \
-		../../httpmgr.h
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QRegularExpression \
+		../../httpmgr.h \
+		../../singleton.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QString \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QUrl \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QNetworkAccessManager \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtnetworkglobal.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtnetwork-config.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtnetworkexports.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qnetworkrequest.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qhttpheaders.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qmetaobject.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QSharedDataPointer \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/q26numeric.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QSslConfiguration \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslconfiguration.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslsocket.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qtcpsocket.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qabstractsocket.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qhostaddress.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslerror.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslcertificate.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/qcryptographichash.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qssl.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QFlags \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QMetaType \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QJsonDocument \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QNetworkReply \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/qnetworkreply.h \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtCore/QIODevice \
+		E:/QT/Qt/6.11.0/mingw_64/include/QtNetwork/QNetworkRequest
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o release\registerdialog.o ..\..\registerdialog.cpp
 
 release/qrc_resource.o: release/qrc_resource.cpp 

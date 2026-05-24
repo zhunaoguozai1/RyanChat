@@ -5,7 +5,7 @@
 #include "global.h"
 #include <functional>
 #include <QMap>
-#include <QJsonObject>
+
 namespace Ui {
 class RegisterDialog;
 }

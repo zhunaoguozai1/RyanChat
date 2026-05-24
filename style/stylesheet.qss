@@ -1,5 +1,5 @@
 ﻿#LoginDialog,
-#RegisterdDialog {
+#RegisterDialog {
     background-color: rgb(255, 255, 255);
 }
 
@@ -8,10 +8,10 @@
     color: black;
 }
 
-#err_tip[state='normal']{
+#err_tip[state="normal"]{
     color:green;
 }
 
-#err_tip[state='err']{
+#err_tip[state="err"]{
     color:red;
 }
